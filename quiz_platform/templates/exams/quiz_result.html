@@ -1,0 +1,126 @@
+<!-- {% extends 'base.html' %}
+
+{% block title %}
+Quiz Result | Quiz Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="card shadow-lg border-0 text-center">
+
+<div class="card-body p-5">
+
+<h1 class="text-success">🎉</h1>
+
+<h2 class="fw-bold mb-3">
+Quiz Completed
+</h2>
+
+<p class="text-muted">
+Here is your performance summary.
+</p>
+
+<h3 class="mt-4">
+Score:
+<span class="text-primary fw-bold">
+{{ score }}
+</span>
+/
+<span class="fw-bold">
+{{ total }}
+</span>
+</h3>
+
+{% widthratio score total 100 as percentage %}
+
+<h5 class="mt-2">
+Percentage:
+<span class="text-success fw-bold">
+{{ percentage }}%
+</span>
+</h5>
+
+<!- FIXED Progress Bar -->
+<!-- <div class="progress mt-3" style="height:25px;">
+
+<div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+     role="progressbar"
+     aria-valuenow="{{ percentage }}"
+     aria-valuemin="0"
+     aria-valuemax="100"
+     data-width="{{ percentage }}">
+
+{{ percentage }}%
+
+</div>
+
+</div>
+
+<div class="mt-4">
+
+{% if percentage >= 80 %}
+
+<div class="alert alert-success">
+Excellent Performance 🚀
+</div>
+
+{% elif percentage >= 50 %}
+
+<div class="alert alert-warning">
+Good job! Keep improving 👍
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+Needs improvement. Practice more 📚
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="d-grid gap-2 mt-4">
+
+<a href="/student-dashboard/" class="btn btn-primary btn-lg">
+Back to Dashboard
+</a>
+
+<a href="/exams/student_quizzes/" class="btn btn-outline-success">
+Attempt Another Quiz
+</a> -->
+
+<!-- </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-JS to safely apply width -->
+<!-- <script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const bar = document.querySelector(".progress-bar");
+
+const width = bar.getAttribute("data-width");
+
+bar.style.width = width + "%";
+
+});
+
+</script> -->
+
+<!-- {% endblock %} --> 

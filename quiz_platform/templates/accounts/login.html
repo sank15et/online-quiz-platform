@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | Quiz Platform
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.login-container{
+min-height:80vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.login-card{
+width:100%;
+max-width:400px;
+border-radius:15px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+<div class="card shadow-lg login-card">
+
+<div class="card-body p-4">
+
+<h3 class="text-center mb-4">Login</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Username</label>
+<input type="text" name="username" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Password</label>
+<input type="password" name="password" class="form-control" required>
+</div>
+
+<div class="d-grid">
+<button class="btn btn-primary">
+Login
+</button>
+</div>
+
+</form>
+
+<div class="text-end mt-2">
+
+    <a href="{% url 'forgot_password' %}" class="text-decoration-none">
+
+        Forgot Password?
+
+    </a>
+
+</div>
+
+<div class="text-center mt-3">
+Don't have account?
+<a href="{% url 'register' %}">Register</a>
+</div>
+
+</div>
+</div>
+
+</div>
+
+{% endblock %}

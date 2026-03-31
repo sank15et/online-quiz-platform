@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Question | Quiz Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7 col-md-9">
+
+<div class="card shadow-lg border-0 quiz-card">
+
+<div class="card-body p-4">
+
+<div class="text-center mb-4">
+
+<h3 class="fw-bold text-primary">
+➕ Add Question
+</h3>
+
+<p class="text-muted mb-0">
+Quiz: <span class="fw-semibold">{{ quiz.title }}</span>
+</p>
+
+</div>
+
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+Question
+</label>
+
+<textarea name="question"
+class="form-control"
+rows="3"
+placeholder="Enter question"
+required></textarea>
+
+</div>
+
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Option 1</label>
+
+<input type="text"
+name="option1"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Option 2</label>
+
+<input type="text"
+name="option2"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Option 3</label>
+
+<input type="text"
+name="option3"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">Option 4</label>
+
+<input type="text"
+name="option4"
+class="form-control"
+required>
+
+</div>
+
+</div>
+
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">
+Correct Option
+</label>
+
+<select name="correct"
+class="form-select"
+required>
+
+<option value="">Select correct option</option>
+<option value="1">Option 1</option>
+<option value="2">Option 2</option>
+<option value="3">Option 3</option>
+<option value="4">Option 4</option>
+
+</select>
+
+</div>
+
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-success btn-lg">
+💾 Save Question
+</button>
+
+<a href="{% url 'teacher_quizzes' %}"
+class="btn btn-outline-secondary">
+
+✅ Finish Quiz
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.quiz-card{
+border-radius:15px;
+transition:0.3s;
+}
+
+.quiz-card:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+textarea{
+resize:none;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Dashboard | Quiz Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6 col-md-8">
+
+<div class="card shadow-lg border-0 dashboard-card">
+
+<div class="card-body text-center p-5">
+
+<h3 class="fw-bold text-primary mb-3">
+👨‍🏫 Teacher Dashboard
+</h3>
+
+<p class="text-muted mb-4">
+Create quizzes, add questions, and manage exams for your students.
+</p>
+
+<div class="d-grid gap-3">
+
+<a href="{% url 'create_quiz' %}" class="btn btn-primary btn-lg">
+➕ Create New Quiz
+</a>
+
+<a href="{% url 'teacher_quizzes' %}" class="btn btn-warning btn-lg">
+📋 Manage My Quizzes
+</a>
+
+<!-- <a href="{% url 'student_quizzes' %}" class="btn btn-outline-success btn-lg">
+👁 Preview Student View
+</a> -->
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.dashboard-card{
+border-radius:15px;
+transition:0.3s;
+}
+
+.dashboard-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+</style>
+
+{% endblock %}

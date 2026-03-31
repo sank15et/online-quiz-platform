@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Quiz Result
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow text-center">
+
+            <div class="card-body">
+
+                <h2 class="text-primary">
+                    Quiz Completed 🎉
+                </h2>
+
+                <h4 class="text-success mt-3">
+                    Score: {{ score }} / {{ total }}
+                </h4>
+
+                {% widthratio score total 100 as percentage %}
+
+                <!-- Progress Bar -->
+                <div class="progress mt-4" style="height: 25px;">
+
+                    <div class="progress-bar bg-success"
+                         role="progressbar"
+                         aria-valuenow="{{ percentage }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         data-width="{{ percentage }}">
+
+                        {{ percentage }}%
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'student_dashboard' %}"
+                   class="btn btn-primary mt-4">
+
+                   Back to Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const bar = document.querySelector(".progress-bar");
+    const width = bar.getAttribute("data-width");
+
+    bar.style.width = width + "%";
+
+});
+</script>
+
+{% endblock %}

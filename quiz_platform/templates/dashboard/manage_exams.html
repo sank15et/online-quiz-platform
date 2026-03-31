@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}
+Exam Attempts Analytics
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">📊 Exam Attempts Analytics</h2>
+
+<div class="card shadow border-0">
+<div class="card-body">
+
+<table class="table table-hover align-middle">
+
+<thead class="table-dark">
+<tr>
+<th>ID</th>
+<th>Quiz</th>
+<th>Student</th>
+<th>Marks</th>
+<th>Percentage</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for attempt in attempts %}
+
+<tr>
+
+<td>{{ attempt.id }}</td>
+
+<td>
+<i class="bi bi-journal-text text-warning"></i>
+{{ attempt.quiz.title }}
+</td>
+
+<td>
+<i class="bi bi-person-fill text-primary"></i>
+{{ attempt.student.username }}
+</td>
+
+<td>
+{{ attempt.score }} / {{ attempt.quiz.questions.count }}
+</td>
+
+<td>
+
+{% widthratio attempt.score attempt.quiz.questions.count 100 as percent %}
+
+<div class="progress" style="height:20px;">
+
+    <div class="progress-bar bg-success"
+         role="progressbar"
+         style="width: {{ percent }}%"
+         aria-valuenow="{{ percent }}"
+         aria-valuemin="0"
+         aria-valuemax="100">
+
+        {{ percent }}%
+
+    </div>
+
+</div>
+
+</td>
+
+<td>
+{{ attempt.attempted_at|date:"d M Y, H:i" }}
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6" class="text-center text-muted">
+No attempts found
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+{% endblock %}

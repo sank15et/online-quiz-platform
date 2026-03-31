@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Quiz | Quiz Platform
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-md-6 col-lg-5">
+
+<div class="card shadow-lg border-0 create-card">
+
+<div class="card-body p-4">
+
+<h3 class="text-center mb-4 text-primary fw-bold">
+📝 Create New Quiz
+</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+Quiz Title
+</label>
+
+<input type="text"
+       name="title"
+       class="form-control"
+       placeholder="Enter quiz title"
+       required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+Description
+</label>
+
+<textarea name="description"
+          class="form-control"
+          rows="3"
+          placeholder="Enter quiz description">
+</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">
+Duration (minutes)
+</label>
+
+<input type="number"
+       name="duration"
+       class="form-control"
+       placeholder="Enter duration"
+       required>
+
+</div>
+
+<div class="d-grid mt-4">
+
+<button class="btn btn-primary btn-lg">
+Create Quiz →
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.create-card{
+border-radius:15px;
+transition:0.3s;
+}
+
+.create-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+</style>
+
+{% endblock %}
